@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <rect width="360" height="360" rx="18" fill="#1d4e6b"/>
+  <line x1="60" y1="0" x2="60" y2="360" stroke="#2a6284" stroke-width="1"/>
+  <line x1="120" y1="0" x2="120" y2="360" stroke="#2a6284" stroke-width="1"/>
+  <line x1="180" y1="0" x2="180" y2="360" stroke="#2a6284" stroke-width="1"/>
+  <line x1="240" y1="0" x2="240" y2="360" stroke="#2a6284" stroke-width="1"/>
+  <line x1="300" y1="0" x2="300" y2="360" stroke="#2a6284" stroke-width="1"/>
+  <line x1="0" y1="60" x2="360" y2="60" stroke="#2a6284" stroke-width="1"/>
+  <line x1="0" y1="120" x2="360" y2="120" stroke="#2a6284" stroke-width="1"/>
+  <line x1="0" y1="180" x2="360" y2="180" stroke="#2a6284" stroke-width="1"/>
+  <line x1="0" y1="240" x2="360" y2="240" stroke="#2a6284" stroke-width="1"/>
+  <line x1="0" y1="300" x2="360" y2="300" stroke="#2a6284" stroke-width="1"/>
+  <rect x="12" y="12" width="336" height="336" fill="none" stroke="#f4ecd8" stroke-width="3"/>
+  <line x1="70" y1="80" x2="290" y2="230" stroke="#f4ecd8" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="M 70 80 C 74 170, 120 252, 190 252 C 245 252, 278 244, 290 230" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <circle cx="70" cy="80" r="10" fill="#1d4e6b" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="290" cy="230" r="10" fill="#1d4e6b" stroke="#ffffff" stroke-width="3"/>
+  <text x="48" y="72" fill="#ffffff" font-family="Courier New, monospace" font-size="18" font-weight="bold">A</text>
+  <text x="302" y="238" fill="#ffffff" font-family="Courier New, monospace" font-size="18" font-weight="bold">B</text>
+  <line x1="70" y1="286" x2="290" y2="286" stroke="#f4ecd8" stroke-width="1"/>
+  <line x1="70" y1="278" x2="70" y2="294" stroke="#f4ecd8" stroke-width="1"/>
+  <line x1="290" y1="278" x2="290" y2="294" stroke="#f4ecd8" stroke-width="1"/>
+  <text x="180" y="278" fill="#f4ecd8" font-family="Courier New, monospace" font-size="14" text-anchor="middle">2,00 m</text>
+  <g transform="rotate(-7 268 322)">
+    <rect x="202" y="304" width="132" height="36" fill="none" stroke="#f4ecd8" stroke-width="3"/>
+    <text x="268" y="328" fill="#f4ecd8" font-family="Courier New, monospace" font-size="16" font-weight="bold" text-anchor="middle">REV. A</text>
+  </g>
+  <text x="96" y="330" fill="#f4ecd8" font-family="Courier New, monospace" font-size="30" font-weight="bold" text-anchor="middle">ARA 361</text>
+</svg>
