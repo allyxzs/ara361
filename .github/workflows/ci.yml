@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar gforth
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gforth
+      - name: Testes
+        run: |
+          chmod +x bin/ara361
+          make test
+      - name: Versão e demo
+        run: |
+          ./bin/ara361 --version
+          ./bin/ara361 demo
+      - name: grafico.svg determinístico
+        run: |
+          make grafico
+          git diff --exit-code assets/grafico.svg
