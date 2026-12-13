@@ -1,0 +1,42 @@
+#!/bin/sh
+# Lançador do ARA 361 — Cálculo das variações em Forth.
+# Acha o gforth em $GFORTH, ~/gforth ou PATH.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export ARA361_HOME="$DIR"
+
+if [ "$1" = "serve" ]; then
+  shift
+  PORTA=3610
+  if [ "$1" = "--port" ] && [ -n "$2" ]; then PORTA="$2";
+  elif [ -n "$1" ]; then echo "Uso: ./bin/ara361 serve [--port 3610]" >&2; exit 1; fi
+  exec python3 "$DIR/src/web.py" "$PORTA"
+fi
+
+GFORTH_BIN=""
+if [ -n "${GFORTH:-}" ] && [ -x "$GFORTH" ]; then
+  GFORTH_BIN="$GFORTH"
+fi
+for h in ${HOME:-} "$(CDPATH= cd -- "$DIR/../.." && pwd)"; do
+  if [ -z "$GFORTH_BIN" ] && [ -x "$h/gforth/root/usr/bin/gforth" ]; then
+    GFORTH_BIN="$h/gforth/root/usr/bin/gforth"
+    GFORTHPATH="$h/gforth/root/usr/share/gforth/0.7.3:$h/gforth/root/usr/lib/x86_64-linux-gnu/gforth/0.7.3:$h/gforth/root/usr/lib/gforth/site-forth${GFORTHPATH:+:$GFORTHPATH}"
+    export GFORTHPATH
+  fi
+done
+if [ -z "$GFORTH_BIN" ] && command -v gforth >/dev/null 2>&1; then
+  GFORTH_BIN=$(command -v gforth)
+fi
+if [ -z "$GFORTH_BIN" ]; then
+  echo "Erro: gforth não encontrado (procurei \$GFORTH, ~/gforth e PATH)." >&2
+  echo "Instale com: sudo apt-get install -y gforth" >&2
+  exit 1
+fi
+
+if [ "$1" = "test" ]; then
+  shift
+  exec "$GFORTH_BIN" "$DIR/src/variacoes.fth" "$DIR/src/demo.fth" \
+    "$DIR/src/svg.fth" "$DIR/src/pagina.fth" "$DIR/tests/testes.fth" "$@"
+fi
+
+exec "$GFORTH_BIN" "$DIR/src/variacoes.fth" "$DIR/src/demo.fth" \
+  "$DIR/src/svg.fth" "$DIR/src/pagina.fth" "$DIR/src/main.fth" "$@"
